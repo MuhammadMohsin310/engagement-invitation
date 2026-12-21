@@ -68,7 +68,13 @@ export const invitationData = {
    * Public link used by the WhatsApp share button.
    * Leave empty to use whatever address the site is opened from.
    */
-  siteUrl: '',
+  siteUrl: 'https://engagement-invitation-tawny-one.vercel.app/',
+
+  // Small "made by" credit at the very bottom of the page
+  credit: {
+    name: 'Mohsin',
+    url: 'https://github.com/MuhammadMohsin310',
+  },
 }
 
 /* ───────── Derived helpers (no need to edit below) ───────── */

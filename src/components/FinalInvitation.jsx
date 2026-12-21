@@ -91,6 +91,14 @@ export default function FinalInvitation({ reduced }) {
         )}
       </Reveal>
       <p className="footer-note">With love, the family of {d.bride}</p>
+      {d.credit?.name && (
+        <p className="made-by">
+          Invitation crafted with <span aria-label="love">♥</span> by{' '}
+          <a href={d.credit.url} target="_blank" rel="noopener noreferrer">
+            {d.credit.name}
+          </a>
+        </p>
+      )}
     </section>
   )
 }

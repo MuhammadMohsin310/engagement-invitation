@@ -569,3 +569,28 @@
   background: linear-gradient(135deg, #2bb673, #1f9d5c);
   box-shadow: 0 10px 22px -8px rgba(31, 157, 92, 0.6);
 }
+
+.made-by {
+  position: relative;
+  margin: 18px 0 0;
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(245, 229, 229, 0.55);
+}
+.made-by span {
+  color: var(--blush);
+}
+.made-by a {
+  display: inline-block;
+  padding: 10px 2px;
+  font-weight: 600;
+  color: var(--gold-light);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(200, 164, 106, 0.5);
+  line-height: 1;
+}
+@media (hover: hover) {
+  .made-by a:hover { color: #fff1cf; border-bottom-color: var(--gold); }
+}
