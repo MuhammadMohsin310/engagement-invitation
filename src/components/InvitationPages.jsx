@@ -154,6 +154,7 @@ export function MainInvitationPage() {
         <p className="couple-name big">{d.bride.toUpperCase()}</p>
         <p className="couple-with">with</p>
         <p className="couple-name big">{d.groom.toUpperCase()}</p>
+        {d.groomFather && <p className="son-of">son of {d.groomFather}</p>}
         <Divider />
         <p className="date-row">Pull the tassel below to reveal the date</p>
       </div>

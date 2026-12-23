@@ -13,6 +13,7 @@ export const invitationData = {
   monogram: 'AJ',
 
   brideParents: ['Muhammad Ahmed', 'Farah Naz Ahmed'],
+  groomFather: 'Muhammad Arif',
 
   occasion: 'Engagement Ceremony',
 

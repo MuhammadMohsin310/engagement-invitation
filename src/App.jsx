@@ -13,6 +13,7 @@ import MusicController from './components/MusicController'
 export default function App() {
   const reduced = usePrefersReducedMotion()
   const [opened, setOpened] = useState(false)
+  const [dateRevealed, setDateRevealed] = useState(false)
   const musicRef = useRef(null)
 
   useEffect(() => {
@@ -39,10 +40,15 @@ export default function App() {
         </section>
         {opened && (
           <>
-            <TasselReveal reduced={reduced} />
-            <FamilyMessage reduced={reduced} />
-            <EventDetails reduced={reduced} />
-            <FinalInvitation reduced={reduced} />
+            <TasselReveal reduced={reduced} onRevealed={() => setDateRevealed(true)} unlocked={dateRevealed} />
+            {/* the rest of the invitation unlocks only after the tassel reveal */}
+            {dateRevealed && (
+              <>
+                <FamilyMessage reduced={reduced} />
+                <EventDetails reduced={reduced} />
+                <FinalInvitation reduced={reduced} />
+              </>
+            )}
           </>
         )}
       </main>

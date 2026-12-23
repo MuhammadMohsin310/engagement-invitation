@@ -172,15 +172,33 @@ export default function InvitationBook({ reduced, onOpened, onFirstTap }) {
     goToRef.current = goTo
   }, [goTo])
 
-  /* Swipe on mobile */
+  /* Swipe anywhere, or tap the pages like a real book:
+     desktop: right-hand page = forward, left-hand page = back
+     mobile (one page in view): right half of the page = forward, left half = back */
   const swipe = useRef(null)
   const onPointerDown = (e) => (swipe.current = { x: e.clientX, y: e.clientY })
   const onPointerUp = (e) => {
     const s = swipe.current
     swipe.current = null
-    if (!s || step === 0) return
+    if (!s || step === 0 || busy) return
+    if (e.target.closest('.page-controls')) return // arrow buttons handle themselves
     const dx = e.clientX - s.x
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(e.clientY - s.y)) goTo(step + (dx < 0 ? 1 : -1))
+    const dy = e.clientY - s.y
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+      goTo(step + (dx < 0 ? 1 : -1))
+      return
+    }
+    // a tap (finger barely moved) on the book itself
+    if (Math.abs(dx) > 10 || Math.abs(dy) > 10) return
+    if (!e.target.closest('.book')) return
+    const spineX = bookRef.current.getBoundingClientRect().left
+    const forward = dim.mobile ? e.clientX > window.innerWidth / 2 : e.clientX > spineX
+    if (forward) {
+      if (step < lastStep) goTo(step + 1)
+      else document.getElementById('save-the-date')?.scrollIntoView({ behavior: 'smooth' })
+    } else if (step > 1) {
+      goTo(step - 1)
+    }
   }
 
   const style = { '--bw': `${dim.w}px`, '--bh': `${dim.h}px`, '--bt': `${dim.t}px` }

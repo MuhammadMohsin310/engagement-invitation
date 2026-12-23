@@ -4,7 +4,7 @@ import Reveal from './Reveal'
 
 export default function FamilyMessage({ reduced }) {
   return (
-    <section className="section family-section">
+    <section className="section family-section" id="family">
       <Reveal reduced={reduced} className="family-card">
         <Corners />
         <FloralSpray className="spray-tl" />

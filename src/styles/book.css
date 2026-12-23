@@ -620,3 +620,16 @@ p.date-row {
   width: 38cqw;
   margin: 3cqw auto 6cqw;
 }
+
+.son-of {
+  margin: 0.2em 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: max(12px, 4cqw);
+  color: var(--rose);
+}
+
+/* pages are tappable once the book is open */
+.is-open .book {
+  cursor: pointer;
+}

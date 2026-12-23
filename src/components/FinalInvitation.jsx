@@ -67,6 +67,11 @@ export default function FinalInvitation({ reduced }) {
         <p className="final-name foil-dark" data-reveal>{d.bride.toUpperCase()}</p>
         <p className="final-amp" data-reveal>&amp;</p>
         <p className="final-name foil-dark" data-reveal>{d.groom.toUpperCase()}</p>
+        {d.groomFather && (
+          <p className="final-son-of" data-reveal>
+            son of {d.groomFather}
+          </p>
+        )}
         <p className="final-time" data-reveal>{display.time}</p>
 
         <div className="final-actions" data-reveal>

@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { ChevronDown, ChevronsDown } from 'lucide-react'
 import gsap from 'gsap'
 import { display } from '../data/invitationData'
 import Tassel from './Tassel'
@@ -8,7 +9,7 @@ import CountdownTimer from './CountdownTimer'
 import Reveal from './Reveal'
 
 /** Folded panel with a hanging tassel. Pull (drag down) or tap the tassel to unfold it. */
-export default function TasselReveal({ reduced }) {
+export default function TasselReveal({ reduced, onRevealed, unlocked }) {
   const [revealed, setRevealed] = useState(false)
   const tasselRef = useRef(null)
   const flapRef = useRef(null)
@@ -16,11 +17,25 @@ export default function TasselReveal({ reduced }) {
   const sparkRef = useRef(null)
   const drag = useRef(null)
   const handleRef = useRef(null)
+  const nudgeRef = useRef(null)
+  const continueRef = useRef(null)
+
+  /* Idle nudge: the tassel gives a little tug every few seconds until it is pulled */
+  useEffect(() => {
+    if (reduced || revealed) return
+    const tl = gsap.timeline({ repeat: -1, repeatDelay: 2.6, delay: 1.5 })
+    tl.to(tasselRef.current, { y: 16, duration: 0.35, ease: 'power2.in' })
+      .to(tasselRef.current, { y: 0, duration: 1, ease: 'elastic.out(1, 0.35)' })
+    nudgeRef.current = tl
+    return () => tl.kill()
+  }, [reduced, revealed])
 
   const reveal = () => {
     if (revealed) return
     setRevealed(true)
-    const tl = gsap.timeline()
+    nudgeRef.current?.kill()
+    gsap.set(tasselRef.current, { y: 0 })
+    const tl = gsap.timeline({ onComplete: () => onRevealed?.() })
     tl.to(tasselRef.current, { y: 34, duration: 0.25, ease: 'power2.out' })
       .to(tasselRef.current, { y: 0, duration: 1.2, ease: 'elastic.out(1, 0.35)' })
       .to(tasselRef.current, { rotation: 18, duration: 0.35, ease: 'sine.out', transformOrigin: '50% 0%' }, 0.25)
@@ -32,6 +47,7 @@ export default function TasselReveal({ reduced }) {
       .fromTo(innerRef.current.querySelectorAll('[data-in]'), { opacity: 0, y: 24, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 1, stagger: 0.18, ease: 'power3.out' }, 1.1)
       .add(() => sparkleBurst(sparkRef.current, reduced ? 0 : 28), 1.5)
       .add(() => sparkleBurst(sparkRef.current, reduced ? 0 : 16), 2.1)
+      .add(() => {}, 3.2) // let the date settle before the rest of the invitation unlocks
     if (reduced) tl.timeScale(5)
   }
 
@@ -82,7 +98,7 @@ export default function TasselReveal({ reduced }) {
             </p>
             <p className="std-time" data-in>{display.time}</p>
           </div>
-          <div className="std-flap" ref={flapRef} aria-hidden={revealed}>
+          <div className="std-flap" ref={flapRef} aria-hidden={revealed} onClick={reveal}>
             <div className="flap-face">
               <Corners />
               <p className="flap-text">A date to remember</p>
@@ -105,13 +121,28 @@ export default function TasselReveal({ reduced }) {
         >
           <Tassel ref={tasselRef} reduced={reduced} ribbonLength={50} />
         </button>
-        {!revealed && <p className="tassel-hint">Tap or pull the tassel</p>}
+        {!revealed && (
+          <div className="tassel-hint-wrap" aria-hidden="true">
+            <p className="tassel-hint">Tap the card or pull the tassel</p>
+            <ChevronDown className="hint-arrow" size={22} />
+          </div>
+        )}
       </div>
 
       {revealed && (
         <Reveal reduced={reduced} className="countdown-wrap" stagger={0.1}>
           <p className="eyebrow" data-reveal>Counting down to the celebration</p>
           <CountdownTimer />
+          {unlocked && (
+          <button
+            type="button"
+            className="continue-btn"
+            ref={continueRef}
+            onClick={() => document.getElementById('family')?.scrollIntoView({ behavior: 'smooth' })}
+          >
+            Continue <ChevronsDown size={18} aria-hidden="true" />
+          </button>
+          )}
         </Reveal>
       )}
     </section>
