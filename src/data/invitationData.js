@@ -38,7 +38,7 @@ export const invitationData = {
    */
   venue: {
     confirmed: true,
-    name: '', // optional, e.g. a hall name, shown above the address
+    name: 'Shahzada Aban', // shown above the address
     address: 'Plot No R-3, Sector 34/1, Korangi No. 3, Karachi',
     image: '',
     mapsUrl: 'https://maps.app.goo.gl/eb6QeZq3GPu7LjpY9',
